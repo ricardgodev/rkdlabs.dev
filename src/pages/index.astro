@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const services = [
+  ['Web & mobile apps', 'From MVP to production: fast, accessible web apps and mobile apps, built to be maintained by your team after we leave.'],
+  ['Cloud & DevOps', 'Infrastructure on Cloudflare and AWS, CI/CD pipelines, observability and cost reviews, so shipping is boring in the best way.'],
+  ['AI integration', 'LLM features, agents and automation wired into your product and workflows, with evaluation and guardrails from day one.'],
+  ['Staff augmentation', 'Senior engineers who join your team, follow your process and raise the bar on code review, testing and delivery.'],
+];
+const steps = [
+  ['Discover', 'A short call and a written brief: goals, constraints, what success looks like.'],
+  ['Plan', 'A fixed-scope proposal with milestones, estimate and the risks we see up front.'],
+  ['Build', 'Weekly demos, working software in your repo, and no surprises on the invoice.'],
+  ['Hand off', 'Docs, tests and a walkthrough, so your team owns it from day one.'],
+];
+const work = [
+  ['Event invitations & RSVP', 'Personalised invitation site with RSVP, admin dashboard and WhatsApp/SMS delivery on Cloudflare Workers and D1.', 'Astro · Hono · Cloudflare · Twilio'],
+  ['FIL Guadalajara 2026 itinerary', 'Unofficial guide to the Guadalajara International Book Fair: the full programme on your phone, with search, favourites, a "My day" planner with walking times, and offline support.', 'PWA · Offline-first · fil2026.rkdlabs.dev'],
+];
+---
+<Base title={`${site.brand} · Software consultancy`} description="rkdlabs builds web and mobile apps, cloud infrastructure and AI features for startups and growing teams.">
+  <section class="hero wrap">
+    <p class="eyebrow">Software consultancy</p>
+    <h1>Senior engineers who ship software you can <em>keep</em>.</h1>
+    <p class="lead">We design, build and run web apps, cloud platforms and AI features for startups and growing companies, then leave your team ready to own them.</p>
+    <p class="cta"><a class="btn" href="#contact">Start a project</a><a class="link" href="#services">What we do →</a></p>
+  </section>
+
+  <section id="services" class="wrap">
+    <h2>Services</h2>
+    <div class="grid">{services.map(([t, d]) => <article class="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
+  </section>
+
+  <section id="process" class="band"><div class="wrap">
+    <h2>How we work</h2>
+    <ol class="steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div></section>
+
+  <section id="work" class="wrap">
+    <h2>Selected work</h2>
+    <div class="grid">{work.map(([t, d, s]) => <article class:list={['card', { ph: s === 'Placeholder' }]}><h3>{t}</h3><p>{d}</p><p class="tag">{s.includes('fil2026') ? <a href="https://fil2026.rkdlabs.dev">{s}</a> : s}</p></article>)}</div>
+  </section>
+
+  <section id="about" class="band"><div class="wrap narrow">
+    <h2>About</h2>
+    <p>{site.legalName} is a small, senior software consultancy. We work directly with founders and engineering leads, keep teams small, and favour simple, secure, well-tested systems over clever ones.</p>
+    <p>We work in English and Spanish, with clients in Mexico and abroad.</p>
+  </div></section>
+
+  <section id="contact" class="wrap narrow center">
+    <h2>Let's talk</h2>
+    <p class="lead">Tell us what you're building. We reply within two business days.</p>
+    <p><a class="btn" href={`mailto:${site.email}`}>{site.email}</a></p>
+    {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+  </section>
+</Base>

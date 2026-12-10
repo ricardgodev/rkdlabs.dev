@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`Privacy Policy · ${site.brand}`} description={`How ${site.legalName} collects, uses and protects personal data.`}>
+  <article class="wrap narrow prose">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: {site.updated}</p>
+    <p>This policy explains how {site.legalName} ("we", "us"), a software consultancy based in {site.country}, handles personal data when you visit rkdlabs.dev, contact us, or receive messages from us or from services we operate.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Contact details you give us</strong>: name, email, phone number and the content of your messages.</li>
+      <li><strong>Data in services we run for clients</strong>: for example, names, phone numbers and replies of people invited to an event, used only for that service.</li>
+      <li><strong>Technical data</strong>: our hosting provider (Cloudflare) processes IP addresses and request logs for security and reliability. We do not use advertising or tracking cookies.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>To reply to you, deliver the services you or our client asked for, send related notifications, and keep our systems secure. We do not sell personal data or use it for advertising.</p>
+    <h2>WhatsApp and SMS messages</h2>
+    <p>We may contact you by WhatsApp or SMS, sent through our messaging provider Twilio (and Meta for WhatsApp), only when you or the organiser of a service you're part of gave us your number for that purpose. Messages relate to that service (for example an invitation, a reminder or an update). Message rates may apply.</p>
+    <p><strong>Opting out:</strong> reply <strong>STOP</strong> (or "BAJA") to any message, or email <a href={`mailto:${site.email}`}>{site.email}</a>, and we will stop messaging you.</p>
+    <h2>Who we share it with</h2>
+    <p>Only service providers that help us run the service, under their own privacy terms: Cloudflare (hosting, database, email forwarding) and Twilio and Meta (WhatsApp/SMS delivery). We disclose data to authorities only when the law requires it.</p>
+    <h2>How long we keep it</h2>
+    <p>Only as long as needed for the purpose it was collected for. Data from a client service (such as phone numbers and message replies) is deleted about three months after the service ends. Business correspondence is kept as required for accounting and legal obligations.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to access, correct or delete your data, or object to its use, by writing to <a href={`mailto:${site.email}`}>{site.email}</a>. Depending on where you live (for example Mexico's personal-data law or the GDPR), you may also complain to your data protection authority.</p>
+    <h2>Security</h2>
+    <p>Data is encrypted in transit (HTTPS), access is limited to the people who need it, and secrets are kept in a password manager, not in code.</p>
+    <h2>Changes and contact</h2>
+    <p>We'll post any changes on this page with a new date. Questions: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>

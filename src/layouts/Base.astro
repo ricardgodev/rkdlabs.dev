@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/" aria-label={`${site.brand} home`}><span class="mark">rkd</span>labs</a>
+    <nav><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#about">About</a><a class="btn sm" href="/#contact">Contact</a></nav>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div>
+      <p><strong>{site.legalName}</strong> · Software consultancy · {site.country}</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> · <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></>}{site.address && <> · {site.address}</>}</p>
+    </div>
+    <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · © {year} {site.legalName}</p>
+  </footer>
+</body>
+</html>

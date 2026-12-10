@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`Terms of Service · ${site.brand}`} description={`Terms for using rkdlabs.dev and services operated by ${site.legalName}.`}>
+  <article class="wrap narrow prose">
+    <h1>Terms of Service</h1>
+    <p class="muted">Last updated: {site.updated}</p>
+    <p>These terms apply to rkdlabs.dev and to websites and messaging services operated by {site.legalName} ("we"), based in {site.country}. By using them you agree to these terms.</p>
+    <h2>Our services</h2>
+    <p>We provide software development, cloud and AI consulting. Client engagements are governed by a separate written agreement, which prevails over these terms.</p>
+    <h2>Messaging</h2>
+    <p>Some services send WhatsApp or SMS messages through Twilio. You receive them only because you or the organiser of a service you're part of provided your number. Reply <strong>STOP</strong> or email <a href={`mailto:${site.email}`}>{site.email}</a> to stop. Your carrier's message rates may apply. How we handle your data is described in our <a href="/privacy">Privacy Policy</a>.</p>
+    <h2>Acceptable use</h2>
+    <p>Don't misuse the sites: no attempts to break in, overload them, scrape personal data, or use someone else's personal link.</p>
+    <h2>Content</h2>
+    <p>Site content belongs to {site.legalName} or our clients. Content you submit (such as an RSVP or a message) stays yours; you let us use it only to provide the service.</p>
+    <h2>Liability</h2>
+    <p>The sites are provided "as is". To the extent the law allows, we are not liable for indirect damages or for interruptions outside our reasonable control.</p>
+    <h2>Changes and law</h2>
+    <p>We may update these terms and will post the new date here. These terms are governed by the laws of {site.country}.</p>
+    <h2>Contact</h2>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </article>
+</Base>
