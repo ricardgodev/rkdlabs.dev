@@ -5,7 +5,7 @@ export const site = {
   legalName: 'RKD Labs',
   country: 'Mexico',
   email: 'contact@rkdlabs.dev', // forwarded with Cloudflare Email Routing
-  phone: '', // optional: publish only if you want it public
+  phone: '+52 344 100 0587',
   address: '', // optional: business address as on the documents
   updated: 'December 9, 2026',
 };
